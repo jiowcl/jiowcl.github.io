@@ -318,6 +318,7 @@
                 <button data-tab="json" class="tab-btn px-4 py-2 text-sm font-medium rounded-lg border border-slate-700 bg-slate-800/50 text-slate-300 hover:bg-slate-700 transition">Json</button>
                 <button data-tab="struct" class="tab-btn px-4 py-2 text-sm font-medium rounded-lg border border-slate-700 bg-slate-800/50 text-slate-300 hover:bg-slate-700 transition">Struct</button>
                 <button data-tab="vector" class="tab-btn px-4 py-2 text-sm font-medium rounded-lg border border-slate-700 bg-slate-800/50 text-slate-300 hover:bg-slate-700 transition">Vector</button>
+                <button data-tab="ta" class="tab-btn px-4 py-2 text-sm font-medium rounded-lg border border-slate-700 bg-slate-800/50 text-slate-300 hover:bg-slate-700 transition">TA</button>
             </div>
 
             <!-- Tab Content: Quick (original) -->
@@ -440,6 +441,43 @@ print(<span class="text-emerald-300">"l2_cat_dog"</span>, v.l2_distance(cat, dog
 -- cosine_cat_dog true
 -- cosine_cat_car true
 -- l2_cat_dog true</span></code>
+                </pre>
+            </div>
+
+            <!-- Tab Content: Technical Analysis -->
+            <div id="tab-ta" class="tab-content bg-cardbg border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+                <div class="flex items-center justify-between px-5 py-3 border-b border-slate-800 bg-slate-900/60">
+                    <span class="text-sm font-medium text-slate-300"><i class="fas fa-file-code mr-2 text-indigo-400"></i>ta_demo.vyrn</span>
+                    <span class="text-xs text-slate-500">Technical Analysis (SMA · EMA · RSI · MACD)</span>
+                </div>
+                <pre class="p-6 text-sm leading-relaxed overflow-x-auto text-slate-300">
+<code><span class="text-slate-500">-- vyrn: 12</span>
+<span class="text-slate-500">-- Technical Analysis (lib/ta) — offline demo</span>
+
+<span class="text-indigo-400">let</span> ta = require(<span class="text-emerald-300">"ta"</span>)
+<span class="text-indigo-400">let</span> close = { <span class="text-amber-300">1</span>, <span class="text-amber-300">2</span>, <span class="text-amber-300">3</span>, <span class="text-amber-300">4</span>, <span class="text-amber-300">5</span> }
+
+<span class="text-slate-500">-- SMA / EMA</span>
+<span class="text-indigo-400">let</span> s, serr = ta.sma(close, <span class="text-amber-300">3</span>)
+assert(s, serr)
+<span class="text-indigo-400">let</span> e, eerr = ta.ema(close, <span class="text-amber-300">3</span>)
+assert(e, eerr)
+print(<span class="text-emerald-300">"ema_ready"</span>, e[<span class="text-amber-300">3</span>] == <span class="text-amber-300">2</span> <span class="text-indigo-400">and</span> e[<span class="text-amber-300">5</span>] == <span class="text-amber-300">4</span>)
+
+<span class="text-slate-500">-- RSI</span>
+<span class="text-indigo-400">let</span> r, rerr = ta.rsi({ <span class="text-amber-300">1</span>, <span class="text-amber-300">2</span>, <span class="text-amber-300">3</span>, <span class="text-amber-300">2</span>, <span class="text-amber-300">4</span> }, <span class="text-amber-300">2</span>)
+assert(r, rerr)
+print(<span class="text-emerald-300">"rsi_ready"</span>, r[<span class="text-amber-300">3</span>] == <span class="text-amber-300">100</span> <span class="text-indigo-400">and</span> r[<span class="text-amber-300">4</span>] == <span class="text-amber-300">50</span>)
+
+<span class="text-slate-500">-- MACD</span>
+<span class="text-indigo-400">let</span> m, merr = ta.macd(close, <span class="text-amber-300">2</span>, <span class="text-amber-300">3</span>, <span class="text-amber-300">2</span>)
+assert(m, merr)
+print(<span class="text-emerald-300">"macd_ready"</span>, m.macd[<span class="text-amber-300">3</span>] == <span class="text-amber-300">0.5</span>)
+
+<span class="text-slate-500">-- Output:
+-- ema_ready true
+-- rsi_ready true
+-- macd_ready true</span></code>
                 </pre>
             </div>
         </div>
